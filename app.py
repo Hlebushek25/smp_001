@@ -42,21 +42,122 @@ def init_db() -> None:
 
 BASE_STYLE = """
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f8; color: #1f2937; margin: 0; padding: 40px 16px; }
-  .card { max-width: 680px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-  h1 { margin-top: 0; font-size: 24px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-  .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; border: 1px solid #d1d5db; color: #111827; background: #fff; cursor: pointer; font-size: 14px; }
-  .btn-primary { background: #111827; color: #fff; border-color: #111827; }
-  label { display: block; margin-top: 14px; font-weight: 500; font-size: 14px; }
-  input { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 6px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
-  .msg { margin-top: 16px; padding: 12px; border-radius: 8px; font-size: 14px; }
-  .ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-  .err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
-  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #e5e7eb; }
-  th { background: #f9fafb; }
-  .muted { color: #6b7280; font-size: 13px; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: radial-gradient(circle at top left, #dbeafe 0%, #f1f5f9 45%, #e2e8f0 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    margin: 0;
+    padding: 48px 16px;
+  }
+  .card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 5px solid #1d4ed8;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+  h1 {
+    margin: 0 0 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+  p { line-height: 1.55; margin: 0 0 12px; color: #334155; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    background: #f8fafc;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { background: #e2e8f0; border-color: #94a3b8; transform: translateY(-1px); }
+  .btn-primary {
+    background: #1d4ed8;
+    color: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+  }
+  .btn-primary:hover {
+    background: #1e40af;
+    border-color: #1e40af;
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.32);
+  }
+  label { display: block; margin-top: 16px; font-weight: 600; font-size: 13px; color: #334155; }
+  input {
+    width: 100%;
+    padding: 11px 13px;
+    margin-top: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+  }
+  .msg {
+    margin: 16px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; border-left-color: #059669; }
+  .err { background: #fef2f2; color: #991b1b; border-color: #fecaca; border-left-color: #dc2626; }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 18px 0 12px;
+    font-size: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    word-break: break-word;
+  }
+  th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody tr:hover { background: #eff6ff; }
+  tbody tr:last-child td { border-bottom: none; }
+  .muted { color: #64748b; font-size: 13px; }
 </style>
 """
 
@@ -64,11 +165,11 @@ INDEX_HTML = f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Учебное облачное приложение</title>{BASE_STYLE}</head>
 <body><div class="card">
-  <h1>Облачное веб-приложение (Flask + PostgreSQL)</h1>
-  <p>Учебный сервис для практической работы по дисциплине «Современные методы программирования».</p>
+  <h1>Какая-то база с пользователями :3</h1>
+  <p>Сайтик для практической работы по дисциплине «Современные методы программирования»</p>
   <div class="actions">
-    <a class="btn btn-primary" href="/register">Регистрация</a>
-    <a class="btn" href="/health">Проверить БД</a>
+    <a class="btn btn-primary" href="/add-user">Добавить пользователя</a>
+    <a class="btn" href="/check-db">Проверка состояния БД</a>
     <a class="btn" href="/admin">Список пользователей</a>
   </div>
 </div></body></html>"""
@@ -77,7 +178,7 @@ REGISTER_HTML = f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Регистрация</title>{BASE_STYLE}</head>
 <body><div class="card">
-  <h1>Регистрация пользователя</h1>
+  <h1>Новый пользователь</h1>
   <p class="muted">Используйте только тестовые данные.</p>
   {{% if message %}}<div class="msg ok">{{{{ message }}}}</div>{{% endif %}}
   {{% if error %}}<div class="msg err">{{{{ error }}}}</div>{{% endif %}}
@@ -97,7 +198,7 @@ ADMIN_HTML = f"""<!doctype html>
 <title>Пользователи</title>{BASE_STYLE}</head>
 <body><div class="card">
   <h1>Зарегистрированные пользователи</h1>
-  <p class="muted">Данные загружены из облачной PostgreSQL (хеши паролей скрыты).</p>
+  <p class="muted">Данные загружены из облачной PostgreSQL (хеши паролей скрыты)</p>
   {{% if error %}}<div class="msg err">{{{{ error }}}}</div>{{% else %}}
   <table>
     <thead><tr><th>ID</th><th>Имя</th><th>Email</th><th>Дата (UTC)</th></tr></thead>
@@ -110,7 +211,7 @@ ADMIN_HTML = f"""<!doctype html>
         <td>{{{{ row[3].strftime('%Y-%m-%d %H:%M:%S') }}}}</td>
       </tr>
       {{% else %}}
-      <tr><td colspan="4" class="muted">Записей пока нет.</td></tr>
+      <tr><td colspan="4" class="muted">Записей пока нет...</td></tr>
       {{% endfor %}}
     </tbody>
   </table>
@@ -125,8 +226,8 @@ def index():
     return render_template_string(INDEX_HTML)
 
 
-@app.route("/register", methods=["GET", "POST"])
-def register():
+@app.route("/add-user", methods=["GET", "POST"])
+def add_user():
     if request.method == "GET":
         return render_template_string(REGISTER_HTML, message=None, error=None)
 
@@ -138,7 +239,7 @@ def register():
         return render_template_string(
             REGISTER_HTML,
             message=None,
-            error="Заполните все поля (пароль — минимум 6 символов).",
+            error="Заполните все поля (пароль минимум 6 символов).",
         ), 400
 
     pw_hash = generate_password_hash(password, method="pbkdf2:sha256")
@@ -173,8 +274,8 @@ def register():
             conn.close()
 
 
-@app.route("/health")
-def health():
+@app.route("/check-db")
+def check_db():
     conn = None
     try:
         conn = get_conn()
